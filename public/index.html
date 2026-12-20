@@ -160,31 +160,27 @@
     </div>
 
     <div class="call-hud-body">
-      <div class="call-matrix-container">
-        <!-- Local User Video Feed -->
-        <div class="peer-card futuristic-card" id="localPeerCard">
-          <div class="peer-video-wrapper">
-            <video id="localVideoElement" autoplay playsinline muted></video>
-            <div class="peer-placeholder" id="localVideoPlaceholder">
-              <img src="https://api.dicebear.com/7.x/bottts/svg?seed=LocalUser" alt="avatar" class="peer-avatar-glow" />
-              <div class="cyber-radar-pulse"></div>
-            </div>
-            <div class="peer-overlay-hud">
-              <span class="peer-name" id="localUserNameBadge">AGENT (YOU)</span>
-              <span class="peer-audio-badge">🎙️</span>
-            </div>
-            <div class="corner-hud-bracket top-left"></div>
-            <div class="corner-hud-bracket top-right"></div>
-            <div class="corner-hud-bracket bottom-left"></div>
-            <div class="corner-hud-bracket bottom-right"></div>
-          </div>
+      <div class="call-stage-layout">
+        <!-- Kotak Besar (Stage / Spotlight: Active Speaker atau Pinned) -->
+        <div class="call-stage-area" id="callStageContainer">
+          <!-- Stage card rendered dynamically by webrtc.js -->
         </div>
 
-        <!-- Remote Peers Container -->
-        <div id="callPeersGrid" style="display: contents;">
-          <!-- Dynamically inserted remote peer cards -->
-        </div>
+        <!-- Panel Kanan (Kotak Kecil, maksimal 10 per halaman + Paging) -->
+        <aside class="call-sidebar-strip" id="callSidebarStrip" style="display: none;">
+          <div class="call-strip-grid" id="callStripGrid">
+            <!-- Up to 10 small peer cards rendered dynamically by webrtc.js -->
+          </div>
+          <div class="call-strip-pagination" id="callStripPagination" style="display: none;">
+            <button type="button" class="btn-strip-page" id="btnStripPrev" title="Halaman Sebelumnya">‹</button>
+            <span class="strip-page-info" id="stripPageInfo">1 / 1</span>
+            <button type="button" class="btn-strip-page" id="btnStripNext" title="Halaman Berikutnya">›</button>
+          </div>
+        </aside>
       </div>
+
+      <!-- Hidden Audio Pool so remote audio stays active across paging/stage switches -->
+      <div id="callAudioPool" style="display: none;"></div>
 
       <!-- Realtime Audio Waveform Visualizer -->
       <div class="call-audio-visualizer-bar">

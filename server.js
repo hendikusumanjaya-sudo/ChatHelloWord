@@ -15,7 +15,8 @@ const PORT = process.env.PORT || 3000;
 const sslKeyPath = path.join(__dirname, 'ssl', 'key.pem');
 const sslCertPath = path.join(__dirname, 'ssl', 'cert.pem');
 const hasSSL = fs.existsSync(sslKeyPath) && fs.existsSync(sslCertPath);
-const useHttps = process.env.USE_HTTPS === 'true' || (process.env.USE_HTTPS !== 'false' && hasSSL);
+// const useHttps = process.env.USE_HTTPS === 'true' || (process.env.USE_HTTPS !== 'false' && hasSSL);
+const useHttps = process.env.USE_HTTPS === 'true';
 
 let server;
 let protocol = 'http';
